@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using CommBank.Services;
 using CommBank.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace CommBank.Controllers;
 
@@ -89,7 +90,7 @@ public class GoalController : ControllerBase
     public async Task<IActionResult> Delete(string id)
     {
         var goal = await _goalsService.GetAsync(id);
-
+        
         if (goal is null)
         {
             return NotFound();
